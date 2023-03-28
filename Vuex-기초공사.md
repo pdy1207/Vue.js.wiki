@@ -60,3 +60,121 @@ app.use(store).mount('#app')
   <button @click="$store.state.name = '박'">버튼</button>
   <!-- 직접 변경은 비추.. -->
 ```
+
+## Vuex에 있는 state 데이터를 변경하려면
+
+```
+100개의 Vue 파일에서 name : 'kim'을 수정한다고 칩시다.
+
+근데 개발하다가 갑자기 'kim'이 아니라 123 이라는 숫자가 되어버리는 버그가 발생한겁니다.
+
+그럼 대체 어떤 컴포넌트를 ?
+
+100개를 다 뒤져야한다!
+
+이 불상사를 방지하기 위해서 
+
+state 수정은 store.js만 할 수 있게 코드를 짜놓는게 좋다.
+```
+
+## mutations 라는 항목을 만들어서 거기에 데이터 수정방법을 정의
+
+```
+const store = createStore({
+  state () {
+    return {
+      name : 'kim',
+      age : 20,
+    }
+  },
+  mutations :{
+    나이먹기(state){
+      state.age++
+    }
+  },
+}
+```
+
+- store.js에 부탁하기
+
+```
+(App.vue)
+
+<button @click="$store.commit('한살더하기')">버튼</button>
+```
+
+
+## Vue에서 데이터를 가져와서 수정하고 싶을 때 actions
+
+```
+당연히 서버로 ajax 요청을 날리면 되는데
+
+그런건 mutations에 직접 적지 않고 actions라는 항목에 적으셔야합니다. 
+```
+
+- actions 만드는 법
+
+```
+actions : {
+  데이터가져오기(){
+    axios.get('').then(()=>{ 
+      성공시 실행할 코드 
+    })
+  }
+}
+```
+
+- 가져온 직후에 그걸로 state 변경?
+
+```
+actions : {
+  데이터가져오기(context){
+    axios.get('').then(()=>{ 
+      context.commit('mutations함수명') 
+    })
+  }
+}
+```
+
+## 함수 만들때 methods / computed
+
+```
+computed : {
+  now2(){
+    return new Date()
+  }
+}, 
+methods : {
+  now(){
+    return new Date()
+  }
+}
+```
+- methods 안에 만든 함수는 함수를 부를 때마다 안의 코드가 실행됨
+
+- computed 안에 만든 함수는 함수를 불러도 안의 코드가 실행안됨 계산결과 저장공간
+
+## computed 쓰면 state 꺼내는 코드 짧아짐
+
+```
+computed : {
+  name(){
+    return this.$store.state.name
+  }
+}
+```
+
+## mapState 쓰면 computed 코드 짧아짐
+
+```
+import {mapState, mapMutations} from 'vuex'
+
+computed : {
+  ...mapState(['state이름1', 'state이름2']),
+  ...mapMutations([ '좋아요', 'setMore' ])
+}
+```
+
+
+
+

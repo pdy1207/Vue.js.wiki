@@ -175,6 +175,49 @@ computed : {
 }
 ```
 
+## +++'methods vs computed / mapState, mapMutations'
+
+## methods vs computed
+
+- methods 함수는 사용할 때마다 실행됨.
+- computed 함수는 사용해도 실행되지 않습니다.
+```
++ 처음 실행하고 값을 간직함
++ 계산 결과 저장용 함수들임 
++ () 쓰면안됨!!
++ 필요할 때만 실행됨 
++ 일종의 함수라기 보단 데이터 계산 결과 함수임
+```
+
+mapState 쓰면 state꺼내쓰는 코드 짧아짐!
+
+```
+computed: {
+    now2() {
+      return new Date();
+    },
+    name() {
+      return this.$store.state.name;
+    },
+    ...mapState(['name','age','likes']),
+  },
+  쓸때는 ? {{name}} 요런식.. 갸꿀
+  단, computed 함수는 return 은 꼭 있어야함.
+
+  너무 긴데 축약은?
+  import { mapState } from 'vuex'; 임포트 하고,
+  ...mapState(['state이름','age','likes']),
+
+  꺼내쓰려면 {{likes}} 동일함!!
+
+  ...mapState([{작명: 'name'}])
+
+  함수를 commit 말고 다른걸쓰려고하면 
+
+  methods안에다 mapMutations
+  ...mapMutations(['함수명','좋아요']),
+```
+
 
 
 
